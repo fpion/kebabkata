@@ -9,7 +9,13 @@
  *              Pain salade tomate oignon boeuf
  *              Pain salade tomate oignon
  *          Methode sans Arguments
- * 
+ *
+ *      Sprint 3 
+ *          Double cheese ==> Double tous les ingredients fromage
+ *
+ *  SImple de rajouter un Ingredient par contre rajouter une composante sur toutes les classes Ingredient
+ *  Regarde pas l'ordre des ingredients
+ *  Implementer une notion de recette (recette de base)
  */
 public class Tests
 {
@@ -33,5 +39,49 @@ public class Tests
         Assert.That(kebab.IsVegatarian());
        
     }
-    // Pain , Salde, tomate , oignnons, piment, Fromage, Boeuf, COruer de boeuf , foie agneau, agneau, poisson 
+  
+    [Test]
+    public void ShouldNotHaveAPescetarianIngredient()
+    {
+        var kebab = new Kebab(new Salade(),new Tomate());
+        Assert.That(kebab.IsPescetarian());
+       
+    }
+    
+    [Test]
+    public void ShouldHaveAPescetarianIngredient()
+    {
+        var kebab = new Kebab(new Salade(),new Tomate(),new Fish());
+        Assert.That(kebab.IsPescetarian(),Is.False);
+       
+    }
+    
+        
+    [Test]
+    public void ShouldHaveAPescetarianandVegetarianIngredient()
+    {
+        var kebab = new Kebab(new Salade(),new Tomate(),new Fish(),new Agneau());
+        Assert.That(kebab.IsPescetarian(),Is.False);
+        Assert.That(kebab.IsVegatarian(),Is.False);
+       
+    }
+    
+        
+    [Test]
+    public void ShouldCanBeDoubleCHeese()
+    {
+        var kebab = new Kebab(new Salade(),new Cheese(),new Tomate(),new Fish(),new Agneau());
+        Assert.That(kebab.DoubleCheese().Ingredients,Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
+       
+    }
+    
+    
+        
+    [Test]
+    public void ShouldCanRemoveOnion()
+    {
+        var kebab = new Kebab(new Salade(),new Cheese(),new Tomate(),new Onion(),new Fish(),new Agneau());
+        Assert.That(kebab.RemoveOnions().Ingredients,Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
+       
+    }
 }
