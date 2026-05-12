@@ -28,62 +28,11 @@ public class Tests
 
     [Test]
     public void ShouldBeNotVegatarian()
-    {   
-        var Nonkebab = new Kebab(new Agneau(),new Salade());
-        Assert.That(Nonkebab.IsVegatarian(), Is.False);
-    }
-    
-    
-    [Test]
-    public void ShouldHaveAVegetarianIngredient()
     {
-        var kebab = new Kebab(new Salade(),new Tomate());
-        Assert.That(kebab.IsVegatarian());
-       
-    }
-  
-    [Test]
-    public void ShouldNotHaveAPescetarianIngredient()
-    {
-        var kebab = new Kebab(new Salade(),new Tomate());
-        Assert.That(kebab.IsPescetarian());
-       
-    }
-    
-    [Test]
-    public void ShouldHaveAPescetarianIngredient()
-    {
-        var kebab = new Kebab(new Salade(),new Tomate(),new Fish());
-        Assert.That(kebab.IsPescetarian(),Is.False);
-       
-    }
-    
-        
-    [Test]
-    public void ShouldHaveAPescetarianandVegetarianIngredient()
-    {
-        var kebab = new Kebab(new Salade(),new Tomate(),new Fish(),new Agneau());
-        Assert.That(kebab.IsPescetarian(),Is.False);
-        Assert.That(kebab.IsVegatarian(),Is.False);
-       
-    }
-    
-        
-    [Test]
-    public void ShouldCanBeDoubleCHeese()
-    {
-        var kebab = new Kebab(new Salade(),new Cheese(),new Tomate(),new Fish(),new Agneau());
-        Assert.That(kebab.DoubleCheese(),Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
-       
+        var kebab = new Salade(new Tomate(new Agneau(new Pain())));
+        Assert.That(kebab.IsVegatarian(), Is.False);
     }
     
     
-        
-    [Test]
-    public void ShouldCanRemoveOnion()
-    {
-        var kebab = new Kebab(new Salade(),new Cheese(),new Tomate(),new Onion(),new Fish(),new Agneau());
-        Assert.That(kebab.RemoveOnions(),Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
-       
-    }
+
 }

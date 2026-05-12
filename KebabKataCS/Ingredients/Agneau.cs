@@ -1,9 +1,10 @@
 ﻿namespace KebabKataCS;
 
-public class Agneau :  Ingredient
+public class Agneau(Ingredient ingredient) : Ingredient(ingredient)
 {
-    public bool IsVegatarian() => false;
+    private bool _vegetarian = false;
+    
+    
     public bool IsPescetarian() => true;
     public bool IsCheese() => false;
-    
 }

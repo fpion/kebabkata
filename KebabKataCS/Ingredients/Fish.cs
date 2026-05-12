@@ -1,8 +1,10 @@
 ﻿namespace KebabKataCS;
 
-public class Fish : Ingredient
+public class Fish(Ingredient ingredient) : Ingredient(ingredient)
 {
-    public bool IsVegatarian() => false;
-    public bool IsPescetarian() => false;
+    private bool _vegetarian = false;
+    
+    
+    public bool IsPescetarian() => true;
     public bool IsCheese() => false;
 }

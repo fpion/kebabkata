@@ -1,9 +1,9 @@
 ﻿namespace KebabKataCS;
-
-public class Onion : Ingredient
+public class Onion(Ingredient ingredient) : Ingredient(ingredient)
 {
-    public bool IsVegatarian() => true;
+    private bool _vegetarian = true;
+    
+    
     public bool IsPescetarian() => true;
-
     public bool IsCheese() => false;
 }

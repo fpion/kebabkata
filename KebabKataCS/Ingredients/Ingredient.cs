@@ -1,11 +1,19 @@
 ﻿namespace KebabKataCS;
 
-public interface Ingredient
+public abstract class Ingredient(Ingredient ingredient)
 {
-    bool IsVegatarian();
-    
-    bool IsPescetarian();
+    bool _vegetarian = false;
 
-    bool IsCheese();
+    protected Ingredient() : this()
+    {
+        
+    }
+
+
+    public virtual bool IsVegatarian()
+    {
+        return _vegetarian && ingredient.IsVegatarian();
+    }
+  
     
 }
