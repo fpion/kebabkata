@@ -2,22 +2,23 @@
 
 public class Kebab(params Ingredient[] ingredients)
 {
-    public readonly Ingredient[] Ingredients = ingredients;
+    private List<Ingredient> _ingredients = ingredients.ToList();
+    
     public bool IsVegatarian()
     {
-        return Ingredients.All(ingredient => ingredient.IsVegatarian());
+        return _ingredients.All(ingredient => ingredient.IsVegatarian());
     }
 
     public bool IsPescetarian()
     {
-        return Ingredients.All(ingredient => ingredient.IsPescetarian());
+        return _ingredients.All(ingredient => ingredient.IsPescetarian());
     }
 
     public Kebab DoubleCheese()
     {
         var result = new List<Ingredient>();
         
-        foreach (var ingredient in Ingredients)
+        foreach (var ingredient in _ingredients)
         {
             result.Add(ingredient);
             if ( ingredient.IsCheese())
@@ -32,6 +33,6 @@ public class Kebab(params Ingredient[] ingredients)
 
     public Kebab RemoveOnions()
     {
-        throw new NotImplementedException();
+        new Kebab(_ingredients.RemoveAll(ingredient => ingredient is Onion)
     }
 }

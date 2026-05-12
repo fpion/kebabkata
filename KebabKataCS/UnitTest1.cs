@@ -16,6 +16,8 @@
  *  SImple de rajouter un Ingredient par contre rajouter une composante sur toutes les classes Ingredient
  *  Regarde pas l'ordre des ingredients
  *  Implementer une notion de recette (recette de base)
+ *
+ * Implementer un modele composite new Tomate(new Oignon(new Boeuf())) 
  */
 public class Tests
 {
@@ -71,7 +73,7 @@ public class Tests
     public void ShouldCanBeDoubleCHeese()
     {
         var kebab = new Kebab(new Salade(),new Cheese(),new Tomate(),new Fish(),new Agneau());
-        Assert.That(kebab.DoubleCheese().Ingredients,Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
+        Assert.That(kebab.DoubleCheese(),Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
        
     }
     
@@ -81,7 +83,7 @@ public class Tests
     public void ShouldCanRemoveOnion()
     {
         var kebab = new Kebab(new Salade(),new Cheese(),new Tomate(),new Onion(),new Fish(),new Agneau());
-        Assert.That(kebab.RemoveOnions().Ingredients,Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
+        Assert.That(kebab.RemoveOnions(),Is.EquivalentTo(new Kebab(new Salade(),new Cheese(),new Tomate(),new Fish(),new Agneau()).Ingredients));
        
     }
 }
